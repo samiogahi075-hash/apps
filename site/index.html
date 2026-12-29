@@ -139,6 +139,8 @@ footer nav{all:unset;display:flex;flex-wrap:wrap;gap:0 22px}
 </div></section>
 </main>
 <footer><div class="in"><b>SAMI OGAHI</b><nav><a id="pp" href="privacy.html" data-sd="پرائيويسي پاليسي">Privacy policy</a><a href="#home" data-sd="مٿي وڃو">Back to top</a></nav></div></footer>
+<style>#ck{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));z-index:9;max-width:620px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 18px;border-radius:16px;background:#16131f;color:#f7f3ea;border:1px solid #ffffff38;box-shadow:0 8px 30px #0007;font-size:15px;line-height:1.55}#ck[hidden]{display:none}#ck p{flex:1 1 250px}[dir=rtl] #ck{line-height:1.8}#ck a{color:var(--sun);display:inline-block;padding-block:6px}#ck :focus-visible{outline-color:var(--sun)}</style>
+<div id="ck" role="region" aria-label="Cookies" hidden><p><span data-sd="هيءَ سائٽ رڳو هڪ ننڍڙي ڪوڪي رکي ٿي، ته جيئن ياد رهي ته توهان هي پيغام بند ڪيو. اها توهان جو پيڇو نٿي ڪري.">This site uses one small cookie, only to remember that you closed this message. It does not track you.</span> <a id="ckp" href="privacy.html#cookies" data-sd="وڌيڪ پڙهو">Read more</a></p><button class="btn" id="cko" type="button" data-sd="ٺيڪ آهي">OK</button></div>
 
 <script>
 /* ===== YOUR APPS: change only this part =====
@@ -172,7 +174,7 @@ const texts=[...document.querySelectorAll('[data-sd]')];texts.forEach(e=>e.datas
 $('icons').innerHTML=APPS.map(a=>`<a href="#${a.id}-app"><img src="img/${a.id}-icon.jpg" alt="" width="320" height="320">${a.name}</a>`).join('');
 const draw=()=>{
  document.documentElement.lang=L;document.documentElement.dir=L==='sd'?'rtl':'ltr';
- texts.forEach(e=>e.textContent=e.dataset[L]);$('pp').href=L==='sd'?'privacy.html#sindhi':'privacy.html';
+ texts.forEach(e=>e.textContent=e.dataset[L]);$('pp').href=L==='sd'?'privacy.html#sindhi':'privacy.html';$('ckp').href=L==='sd'?'privacy.html#sindhi-cookies':'privacy.html#cookies';
  $('lang').textContent=L==='sd'?'English':'سنڌي';$('lang').lang=L==='sd'?'en':'sd';
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));
  $('list').innerHTML=APPS.filter(a=>K==='all'||a.kind===K).map(a=>{const[t,d,f]=a[L],go=['play','apk','web'].filter(k=>a[k]).map(k=>`<a class="btn" href="${a[k]}"${k==='apk'?'':' target="_blank" rel="noopener"'}>${T[L][k]}</a>`).join('');
@@ -183,6 +185,8 @@ $('chips').onclick=e=>{const b=e.target.closest('button');if(b){K=b.dataset.k;dr
 $('icons').onclick=()=>{if(K!=='all'){K='all';draw()}};
 draw();
 }
+
+{const e=i=>document.getElementById(i),c=e('ck');c.hidden=/(^|; )notice=closed/.test(document.cookie);e('cko').onclick=()=>{document.cookie='notice=closed; Max-Age=15552000; Path=/; SameSite=Lax; Secure';c.hidden=true}}
 </script>
 </body>
 </html>
