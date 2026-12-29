@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /apk/
 
-Sitemap: https://samiogahi.pages.dev/sitemap.xml
+Sitemap: https://samiogahi.com/sitemap.xml
