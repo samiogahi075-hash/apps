@@ -9,6 +9,7 @@ YT={'en':('Sami Ogahi on YouTube','Documentaries on history, science and the wor
 'bn':('YouTube-এ Sami Ogahi','ইতিহাস, বিজ্ঞান ও বিশ্ব নিয়ে তথ্যচিত্র।','YouTube-এ দেখুন'),
 'ta':('YouTube-இல் Sami Ogahi','வரலாறு, அறிவியல், உலகம் பற்றிய ஆவணப்படங்கள்.','YouTube-இல் பாருங்கள்'),
 'ar':('Sami Ogahi على يوتيوب','أفلام وثائقية عن التاريخ والعلم والعالم.','شاهد على يوتيوب')}
+BAN={'after-death':('maps','sami-ogahi-maps','Sami Ogahi Maps')}.get(N,('ofire','o-fire','O FIRE'))
 url=lambda l:N if l=='en' else f'{N}-{l}'
 CSS='''*{box-sizing:border-box}:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#14121b);--ink:light-dark(#1d1a26,#f1ede4);--soft:light-dark(#625c70,#b7b0c4);--line:light-dark(#ded7cb,#383245);--link:light-dark(#a83a12,#ffb066);--sun:#ffc21a;--night:#16131f}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Rubik,"Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Arabic",system-ui,sans-serif}
@@ -20,6 +21,7 @@ article{max-width:720px;margin:auto;padding:14px 18px 60px;overflow-wrap:break-w
 [dir=rtl] h1,[dir=rtl] h2,[lang=ta] h1,[lang=bn] h1,[lang=hi] h1{line-height:1.6}[lang=ur] h1,[lang=ur] h2{line-height:2.1}[lang=ta] h1{font-size:clamp(25px,5.4vw,38px)}p{margin:0 0 16px}
 .end{font-size:1.18em;font-weight:600;margin:40px 0}.note{color:var(--soft);border-top:1px solid var(--line);padding-top:20px}sup{line-height:0}a{color:var(--link)}sup a{text-decoration:none;padding-inline:2px}
 .src{font:15px/1.6 Rubik,system-ui,sans-serif;padding-left:22px;direction:ltr;text-align:left}.src li{margin:6px 0}.app{margin-top:44px;padding:22px;border-radius:16px;background:var(--night);color:#f7f3ea}.yt{margin-top:32px;padding:22px;border-radius:16px;border:2px solid #c4122f}.app h2,.yt h2{margin:0 0 4px}.yt .b{display:inline-flex;align-items:center;min-height:48px;padding:2px 22px;border-radius:12px;background:#c4122f;color:#fff;font-weight:700;text-decoration:none}.app .b{display:inline-flex;align-items:center;min-height:48px;padding:2px 22px;border-radius:12px;background:var(--sun);color:var(--night);font-weight:700;text-decoration:none}
+.ban img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:12px;margin-bottom:18px}
 iframe{display:block;margin:26px 0;width:100%;aspect-ratio:16/9;border:0;border-radius:14px}:focus-visible{outline:3px solid var(--link);outline-offset:3px}'''
 F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Rubik:wght@400;500;700;900&display=swap">'
 def body(l,multi=False):
@@ -27,7 +29,7 @@ def body(l,multi=False):
     f=lambda x:re.sub(r'\s?\[(\d)\]',lambda m:f'<sup><a href="#{pre}s{m[1]}">{m[1]}</a></sup>',html.escape(x,quote=False))
     P=lambda ps:''.join(f'<p>{f(p)}</p>' for p in ps);u=t['ui']
     v=f'<iframe src="https://www.youtube-nocookie.com/embed/{VID}" title="{u[0]}" loading="lazy" allowfullscreen></iframe>' if VID else ''
-    return f'''<article id="{l}" lang="{l}" dir="{t['dir']}"{' hidden' if multi and l!='sd' else ''}><h1>{html.escape(t['title'])}</h1>{P(t['lead'])}{v}{''.join(f"<h2>{h}</h2>{P(ps)}" for h,ps in t['s'])}<p class="end">{t['end']}</p>{f'<p class="note">{t["note"]}</p>' if t['note'] else ''}<div class="yt"><h2>{YT[l][0]}</h2><p>{YT[l][1]}</p><a class="b" href="https://www.youtube.com/@samiogahiTV" target="_blank" rel="noopener">{YT[l][2]}</a></div><h2>{u[1]}</h2><ol class="src">{''.join(f'<li id="{pre}s{i+1}"><a href="{a}">{n}</a></li>' for i,(n,a) in enumerate(SRC))}</ol><div class="app"><h2>{u[2]}</h2><p>{u[3]}</p><a class="b" href="{B}{'' if l=='en' else '?lang='+l}">{u[4]}</a></div></article>'''
+    return f'''<article id="{l}" lang="{l}" dir="{t['dir']}"{' hidden' if multi and l!='sd' else ''}><h1>{html.escape(t['title'])}</h1>{P(t['lead'])}{v}{''.join(f"<h2>{h}</h2>{P(ps)}" for h,ps in t['s'])}<p class="end">{t['end']}</p>{f'<p class="note">{t["note"]}</p>' if t['note'] else ''}<div class="yt"><h2>{YT[l][0]}</h2><p>{YT[l][1]}</p><a class="b" href="https://www.youtube.com/@samiogahiTV" target="_blank" rel="noopener">{YT[l][2]}</a></div><h2>{u[1]}</h2><ol class="src">{''.join(f'<li id="{pre}s{i+1}"><a href="{a}">{n}</a></li>' for i,(n,a) in enumerate(SRC))}</ol><div class="app"><a class="ban" href="{B}{BAN[1]}{'' if l=='en' else '-'+l}"><img src="{B if multi else ''}img/{BAN[0]}.jpg" alt="{BAN[2]}" width="1200" height="800" loading="lazy"></a><h2>{u[2]}</h2><p>{u[3]}</p><a class="b" href="{B}{'' if l=='en' else '?lang='+l}">{u[4]}</a></div></article>'''
 svg=''
 def nav(cur,multi):return '<nav class="lang" aria-label="Language">'+''.join(f'<a lang="{l}" hreflang="{l}" href="{"#"+l if multi else url(l)}"{" aria-current=page" if l==cur else ""}>{T[l]["name"]}</a>' for l in O)+'</nav>'
 def page(l,multi=False):
