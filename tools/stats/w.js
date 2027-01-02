@@ -1,16 +1,18 @@
 // Private visitor count for samiogahi.com. Keeps totals only: no names, no IP addresses, no cookies.
-const APPS={'O FIRE':/OFIRE/i,'Last Shore':/LastShore/i,'Lehar':/Lehar|Levu/i,'Sami Ogahi Maps':/SamiOgahiMaps/i,'EDITING STUDIO':/EditingStudio/i,'Indus Highway Run':/6Tvj8VGdyqYSuZWPEi17DK/};
+const APPS={'O FIRE':/OFIRE/i,'Last Shore':/LastShore/i,'Levu':/Lehar|Levu/i,'Sami Ogahi Maps':/SamiOgahiMaps/i,'EDITING STUDIO':/EditingStudio/i,'Indus Highway Run':/6Tvj8VGdyqYSuZWPEi17DK/};
 const day=(o=0)=>new Date(Date.now()+5*36e5-o*864e5).toISOString().slice(0,10);
 const hour=()=>String(new Date(Date.now()+5*36e5).getUTCHours()).padStart(2,'0');
 const SRC=[[/tiktok|musical\.ly/,'TikTok'],[/facebook|fb\.com|fb\.me/,'Facebook'],[/instagram/,'Instagram'],[/youtu/,'YouTube'],[/google\./,'Google'],[/whatsapp|wa\.me/,'WhatsApp'],[/bing\.|duckduckgo|yahoo/,'Bing / Yahoo']];
 const CLIENT=`(function(){try{if(navigator.webdriver)return;var s=function(d){try{navigator.sendBeacon('/s/hit',JSON.stringify(d))}catch(e){}};var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}s({k:'v',p:location.pathname,r:r,u:navigator.userAgent.slice(0,300)});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&(/\\.apk($|\\?)/.test(a.href)||/6Tvj8VGdyqYSuZWPEi17DK/.test(a.href)))s({k:'d',h:a.href})},true)}catch(e){}})();`;
 const H=(b,t,s=200,x={})=>new Response(b,{status:s,headers:{'content-type':t+'; charset=utf-8','x-content-type-options':'nosniff',...x}});
+const OWNER=`(function(){try{if(document.getElementById('so-stats'))return;var a=document.createElement('a');a.id='so-stats';a.href='/s/me';a.textContent='\\u{1F4CA} منهنجو حساب';a.dir='rtl';a.style.cssText='position:fixed;left:14px;bottom:18px;z-index:8;background:#1b1724;color:#ffc21c;font:700 16px/1.5 system-ui,sans-serif;padding:11px 18px;border-radius:12px;text-decoration:none;border:2px solid #ffc21c';document.body.appendChild(a)}catch(e){}})();`;
+const own=async(req,env)=>{const m=/(?:^|;\s*)so=([A-Za-z0-9]{20,60})(?:;|$)/.exec(req.headers.get('cookie')||'');return !!(m&&env.KEY&&await same(m[1],env.KEY))};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function same(a,b){const f=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)));const[x,y]=[await f(a),await f(b)];let d=0;for(let i=0;i<32;i++)d|=x[i]^y[i];return !d}
 async function add(env,rows){const q=env.DB.prepare('INSERT INTO c(d,k,v,n) VALUES(?1,?2,?3,1) ON CONFLICT(d,k,v) DO UPDATE SET n=n+1');await env.DB.batch(rows.map(([k,v])=>q.bind(day(),k,v)))}
 export default{async fetch(req,env,ctx){
   const u=new URL(req.url),p=u.pathname;
-  if(p==='/s/c.js')return H(CLIENT,'application/javascript',200,{'cache-control':'public, max-age=3600'});
+  if(p==='/s/c.js')return H(CLIENT+(await own(req,env)?OWNER:''),'application/javascript',200,{'cache-control':'private, no-cache','vary':'cookie'});
   if(p==='/s/hit'){
     if(req.method!=='POST')return H('','text/plain',405);
     if(!/^https:\/\/(www\.)?samiogahi\.com$/.test(req.headers.get('origin')||''))return H('','text/plain',403);
@@ -29,12 +31,16 @@ export default{async fetch(req,env,ctx){
     else return H('','text/plain',400);
     ctx.waitUntil(add(env,rows));return H('','text/plain',200);
   }
+  if(p==='/s/me')return await own(req,env)?dash(env,u):H('Not found','text/plain',404,{'cache-control':'no-store'});
   const m=p.match(/^\/s\/([A-Za-z0-9]{20,60})\/?$/);
   if(!m||!env.KEY||!(await same(m[1],env.KEY)))return H('Not found','text/plain',404,{'cache-control':'no-store'});
-  return dash(env,u);
+  const had=await own(req,env),res=await dash(env,u);
+  res.headers.append('set-cookie','so='+env.KEY+'; Path=/s; Max-Age=34560000; Secure; HttpOnly; SameSite=Lax');
+  if(!had)res.headers.set('clear-site-data','"cache"');
+  return res;
 }};
 const CN={PK:'پاڪستان',IN:'هندستان',BD:'بنگلاديش',SA:'سعودي عرب',AE:'دبئي (امارات)',US:'آمريڪا',GB:'برطانيا',AF:'افغانستان',OM:'عمان',QA:'قطر',KW:'ڪويت',TR:'ترڪي',DE:'جرمني',FR:'فرانس',CA:'ڪينيڊا',NP:'نيپال',LK:'سريلنڪا',MY:'ملائيشيا',SG:'سنگاپور',FI:'فن لينڊ'};
-const PG={home:'پهريون صفحو','o-fire':'O FIRE','last-shore':'Last Shore','indus-highway-run':'Indus Highway Run',lehar:'Lehar','sami-ogahi-maps':'Sami Ogahi Maps','editing-studio':'EDITING STUDIO','after-death':'مضمون: موت کان پوءِ','indian-films-pakistan':'مضمون: هندستاني فلمون',privacy:'پرائيويسي'};
+const PG={home:'پهريون صفحو','o-fire':'O FIRE','last-shore':'Last Shore','indus-highway-run':'Indus Highway Run',levu:'Levu',lehar:'Levu','sami-ogahi-maps':'Sami Ogahi Maps','editing-studio':'EDITING STUDIO','after-death':'مضمون: موت کان پوءِ','indian-films-pakistan':'مضمون: هندستاني فلمون',privacy:'پرائيويسي'};
 async function gh(env){
   const c=await env.DB.prepare("SELECT n,v FROM c WHERE d='gh' AND k='ofire'").first();
   if(c&&Date.now()-Number(c.v)<6e5)return c.n;

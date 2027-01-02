@@ -31,7 +31,7 @@ for a in APPS:
     seg=re.split('[,،]',t)[0];title=f"{a['name']} - {seg} | {BT[l][0 if apk else 1]}";q='' if l=='en' else '?lang='+l
     rt='rtl' if l in('ur','sd','ar') else 'ltr'
     faq=[(U[7],U[8])]+([(U[9],U[10])] if apk else [])+[(U[11],U[12])]
-    ld={"@context":"https://schema.org","@type":["SoftwareApplication","VideoGame"] if a['kind']=='game' else "SoftwareApplication","name":a['name'],"operatingSystem":"Android" if apk else "Any device with a web browser","applicationCategory":{"game":"GameApplication"}.get(a['kind'],"SocialNetworkingApplication" if i=='lehar' else "MultimediaApplication"),"description":d,"image":f"{B}img/{i}.jpg","url":B+u(i,l),"inLanguage":l,"author":{"@type":"Person","name":"SAMI OGAHI","url":B},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    ld={"@context":"https://schema.org","@type":["SoftwareApplication","VideoGame"] if a['kind']=='game' else "SoftwareApplication","name":a['name'],"operatingSystem":"Android" if apk else "Any device with a web browser","applicationCategory":{"game":"GameApplication"}.get(a['kind'],"SocialNetworkingApplication" if i=='levu' else "MultimediaApplication"),"description":d,"image":f"{B}img/{i}.jpg","url":B+u(i,l),"inLanguage":l,"author":{"@type":"Person","name":"SAMI OGAHI","url":B},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
     if apk: ld["downloadUrl"]=apk
     alt=''.join(f'<link rel="alternate" hreflang="{x}" href="{B}{u(i,x)}">' for x in O)+f'<link rel="alternate" hreflang="x-default" href="{B}{u(i,"en")}">'
     nav='<nav class="lang" aria-label="Language">'+''.join(f'<a lang="{x}" hreflang="{x}" href="{u(i,x)}"{" aria-current=page" if x==l else ""}>{NAME[x]}</a>' for x in O)+'</nav>'
@@ -57,8 +57,8 @@ if 'const PAGE=' not in h:
   open(S+'index.html','w').write(h)
 # sitemap
 m=open(S+'sitemap.xml').read()
-m=re.sub(r'(samiogahi.com/</loc><lastmod>)[\d-]+',r'\g<1>2027-01-01',m)
+m=re.sub(r'(samiogahi.com/</loc><lastmod>)[\d-]+',r'\g<1>2027-01-02',m)
 for i in SLUG:
   for l in O:
-    if f'{B}{u(i,l)}<' not in m: m=m.replace('</urlset>',f'  <url><loc>{B}{u(i,l)}</loc><lastmod>2027-01-01</lastmod></url>\n</urlset>')
+    if f'{B}{u(i,l)}<' not in m: m=m.replace('</urlset>',f'  <url><loc>{B}{u(i,l)}</loc><lastmod>2027-01-02</lastmod></url>\n</urlset>')
 open(S+'sitemap.xml','w').write(m);print(m.count('<url>'))
